@@ -22,7 +22,7 @@ table{
   Assigns a solid border line under the title row
   Overrides text alignment for title row
 */
-tr:nth-child(1){
+caption{
   text-align: center;
   *{
     border-bottom: 0.125rem solid var(--color-header);
@@ -30,7 +30,7 @@ tr:nth-child(1){
 }
 
 /* Assigns a dotted border line under the header row */
-tr:nth-child(2) *{
+tr:nth-child(1) *{
   border-bottom: 0.125rem dotted var(--color-emphasis);
 }
 
