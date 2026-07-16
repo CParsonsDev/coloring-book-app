@@ -1,5 +1,7 @@
-/* Defines Color Palette and Light Color Scheme */
-:root {
+/*
+  Defines Color Palette and Light/Dark Color Schemes
+*/
+:root{
   /* Core Color Palette */
   --color-cloud-light:#fafaffff;
   --color-cloud-medium-light:#9898ADff;
@@ -24,6 +26,7 @@
     highlight = medium-light
     background = light
   */
+
   --color-cloud-background:var(--color-cloud-light);
   --color-cloud-highlight:var(--color-cloud-medium-light);
   --color-cloud-accent:var(--color-cloud-medium-dark);
@@ -43,11 +46,11 @@
   --color-wood-highlight:var(--color-wood-medium-light);
   --color-wood-accent:var(--color-wood-medium-dark);
   --color-wood-text:var(--color-wood-dark);
-}
 
-/* Defines Dark Color Scheme */
-@media (prefers-color-scheme: dark) {
-  :root {
+  /*
+    Defines Dark Color Scheme
+  */
+  @media(prefers-color-scheme: dark){
     /*
       text = light
       accent = medium-light
@@ -76,11 +79,78 @@
   }
 }
 
+/*
+  Assigns Element Colors
+  Element selectors may modify these values later.
+*/
+:root{
+  /* Page Elements */
+  --image-page-background: linear-gradient(
+    var(--color-cloud-background),
+    var(--color-cloud-highlight)
+  );
+
+  /* Text Elements */
+  --color-display:var(--color-cloud-text);
+  --color-header:var(--color-cloud-text);
+  --color-copy:var(--color-cloud-text);
+  --color-text-low-contrast:var(--color-cloud-highlight);
+  --color-emphasis:var(--color-wood-text);
+  --color-note:var(--color-evergreen-text);
+
+  /* Buttons */
+  --color-button-text:var(--color-evergreen-dark);
+
+  --color-button-border-normal:var(--color-evergreen-medium-dark);
+  --color-button-border-hover:var(--color-evergreen-medium-light);
+  --color-button-border-active:var(--color-button-border-normal);
+
+  --color-button-background-normal:var(--color-evergreen-medium-light);
+  --color-button-background-hover:var(--color-evergreen-light);
+  --color-button-background-active:var(--color-evergreen-medium-dark);
+
+  /* Linked Buttons */
+  --color-linked-button-text:var(--color-sky-dark);
+
+  --color-linked-button-border-normal:var(--color-sky-medium-dark);
+  --color-linked-button-border-hover:var(--color-sky-medium-light);
+  --color-linked-button-border-active:var(--color-linked-button-border-normal);
+
+  --color-linked-button-background-normal:var(--color-sky-medium-light);
+  --color-linked-button-background-hover:var(--color-sky-light);
+  --color-linked-button-background-active:var(--color-sky-medium-dark);
+
+  /* Overrides some schemes for dark mode */
+  @media(prefers-color-scheme: dark){
+    --color-display:var(--color-emphasis);
+
+    --image-page-background: linear-gradient(
+    var(--color-cloud-highlight),
+    var(--color-cloud-background)
+  );
+  }
+}
+/*
+  Assigns Font Families
+*/
+:root{
+  --font-fallback1: Arial;
+  --font-fallback2: sans-serif;
+  --font-display: 'Dela Gothic One',
+    var(--font-fallback1),
+    var(--font-fallback2);
+  --font-header: 'Familjen Grotesk',
+    var(--font-fallback1),
+    var(--font-fallback2);;
+  --font-copy: 'Inter',
+    var(--font-fallback1),
+    var(--font-fallback2);;
+
+}
+
 html{
   /* Standard sans serif fonts*/
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: var(--font-copy);
 
   width: 100vw;
   * {
@@ -93,116 +163,120 @@ body{
   width: inherit;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-cloud-background);
+  background-image: var(--image-page-background);
 }
 
 h1{
-  font-family: "Dela Gothic One","Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-display);
   font-size: 5rem;
-  color: var(--color-cloud-text);
+  color: var(--color-display);
   letter-spacing: +.125rem;
-  @media (prefers-color-scheme: dark){
-    /* This font is too bold to be cold white in dark mode. */
-    color: var(--color-wood-light);
-  }
 }
 
 .subtitle{
-  font-family: "Familjen Grotesk","Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-header);
   font-size: 3rem;
   font-weight: 400;
-  color: var(--color-cloud-accent);
+  color: var(--color-text-low-contrast);
 }
 
 h2{
-  font-family: "Familjen Grotesk","Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-header);
   font-size: 3rem;
   font-weight: 700;
-  color: var(--color-cloud-text);
+  color: var(--color-header);
 }
 
 h3{
-  font-family: "Familjen Grotesk","Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-header);
   font-size: 2rem;
   font-weight: 500;
-  color: var(--color-cloud-text);
+  color: var(--color-header);
 }
 
-p,li,.copy{
-  font-family: "Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+p,li,td,.copy{
+  font-family: var(--font-copy);
   font-size: 1rem;
   font-weight: 400;
-  color: var(--color-cloud-text);
+  color: var(--color-copy);
 }
 
-strong,.emphasized{
-  font-family: "Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+strong,th,.emphasized{
+  font-family: var(--font-copy);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-wood-accent);
+  color: var(--color-emphasis);
 }
 
 i,.note{
-  font-family: "Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-copy);
   font-size: 1rem;
   font-weight: 400;
-  color: var(--color-evergreen-accent);
+  color: var(--color-note);
+}
+
+a{
+  font-family: var(--font-copy);
+  text-decoration: none;
+
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 button{
-  font-family: "Familjen Grotesk","Inter",-apple-system,BlinkMacSystemFont,
-    "Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji",
-    "Segoe UI Emoji","Segoe UI Symbol";
+  font-family: var(--font-header);
   font-size: 1rem;
   font-weight: 700;
   /*
     Buttons have a fixed appearance regardless of light/dark preference.
     If buttons contain links, they are blue, else they are green.
   */
-  color:var(--color-evergreen-dark);
-  background-color: var(--color-evergreen-medium-light);
-  border: var(--color-evergreen-medium-dark) 0.1rem solid;
+  color:var(--color-button-text);
+  background-color: var(--color-button-background-normal);
+  border: var(--color-button-border-normal) 0.1rem solid;
   border-radius: .25rem;
+  padding: 0 .25rem 0 .25rem;
 
   cursor: pointer;
   
 }
 
+button:hover{
+  transition: ease-in-out 100ms;
+  background-color: var(--color-button-background-hover);
+  border-color: var(--color-button-border-hover);
+}
+
+button:active{
+  background-color: var(--color-button-background-active);
+  border-color: var(--color-button-border-active);
+}
+
 button:has(a){
-  color: var(--color-sky-dark);
-  background-color: var(--color-sky-medium-light);
-  border-color: var(--color-sky-medium-dark);
+  color: var(--color-linked-button-text);
+  background-color: var(--color-linked-button-background-normal);
+  border-color: var(--color-linked-button-border-normal);
 }
 
 button a,button a:link,button a:visited,button a:hover,button a:active {
-  color: var(--color-sky-dark);
+  color: var(--color-linked-button-text);
   background-color: none;
   border-color: none;
 }
 
 button:has(a:hover){
   transition: ease-in-out 100ms;
-  background-color: var(--color-sky-light);
-  border-color: var(--color-sky-medium-light);
+  background-color: var(--color-linked-button-background-hover);
+  border-color: var(--color-linked-button-border-hover);
 }
 
 button:has(a:active){
-  background-color: var(--color-sky-medium-dark);
-  border-color: var(--color-sky-medium-dark);
+  background-color: var(--color-linked-button-background-active);
+  border-color: var(--color-linked-button-border-active);
 }
 
 app-root{
