@@ -9,12 +9,42 @@
   row-gap: 2rem;
 
   background-image: var(--image-page-background);
+}
 
-  table{
-    text-align: left;
-    max-width: fit-content;
-    min-width: 90vw;
+table{
+  text-align: left;
+  max-width: fit-content;
+  min-width: 90vw;
+  border-bottom: 0.125rem solid var(--color-emphasis);
+}
+
+/*
+  Assigns a solid border line under the title row
+  Overrides text alignment for title row
+*/
+tr:nth-child(1){
+  text-align: center;
+  *{
+    border-bottom: 0.125rem solid var(--color-header);
   }
+}
+
+/* Assigns a dotted border line under the header row */
+tr:nth-child(2) *{
+  border-bottom: 0.125rem dotted var(--color-emphasis);
+}
+
+/* Sets width of creator name columns to 22.5vw */
+td:nth-child(2){
+  width: 25%;
+}
+
+/*
+  Sets width of final text field to 45vw.
+  Implicitly sets first descriptor column to 22.5vw
+*/
+td:nth-child(3){
+  width: 50%;
 }
 
 .DelaGothicOne *{
