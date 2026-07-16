@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TitleMenu } from './title-menu';
+import { TutorialWindow } from './tutorial-window';
 
-describe('TitleMenu', () => {
-  let component: TitleMenu;
-  let fixture: ComponentFixture<TitleMenu>;
+describe('TutorialWindow', () => {
+  let component: TutorialWindow;
+  let fixture: ComponentFixture<TutorialWindow>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TitleMenu],
+      imports: [TutorialWindow],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TitleMenu);
+    fixture = TestBed.createComponent(TutorialWindow);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
