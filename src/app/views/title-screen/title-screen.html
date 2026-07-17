@@ -1,11 +1,12 @@
 <div id="title">
   <h2>Title Screen</h2>
+  
   <button>
     <a href="/welcome-screen">
       Welcome Screen
     </a>
   </button>
-  <button>
+  <button (click)='toggleTutorialWindowVisible()'>
     Tutorial Window
   </button>
   <button>
@@ -20,3 +21,9 @@
     Settings
   </button>
 </div>
+
+<app-tutorial-window
+[style.display]= enum_TutorialWindowDisplay()
+[style.background-image]=enum_TutorialWindowBackgroundImage()
+class="TutorialWindow">
+</app-tutorial-window>
