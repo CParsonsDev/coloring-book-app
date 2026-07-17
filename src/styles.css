@@ -89,12 +89,13 @@
     var(--color-cloud-background),
     var(--color-cloud-highlight)
   );
+  --color-background-normal:var(--color-cloud-background);
 
   /* Text Elements */
   --color-display:var(--color-cloud-text);
   --color-header:var(--color-cloud-text);
   --color-copy:var(--color-cloud-text);
-  --color-text-low-contrast:var(--color-cloud-highlight);
+  --color-text-low-contrast:var(--color-cloud-accent);
   --color-emphasis:var(--color-wood-text);
   --color-note:var(--color-evergreen-text);
 
