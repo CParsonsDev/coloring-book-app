@@ -10,3 +10,32 @@
 
   background-image: var(--image-page-background);
 }
+
+.rounded-gradient-box{
+  width: calc(75vw + 0.25rem);
+  height: calc(75vh + 0.25rem);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+
+  background-image: repeating-conic-gradient(
+    /* repeats four (4) times */
+    var(--color-cloud-highlight) 0deg 18deg,
+    var(--color-evergreen-accent) 18deg 36deg,
+    var(--color-sky-highlight) 36deg 54deg,
+    var(--color-wood-accent) 54deg 72deg,
+    var(--color-cloud-highlight) 72deg 90deg);
+  border: 0.1 solid transparent;
+  border-radius: 1.25rem;
+}
+
+canvas{
+  width: 75vw;
+  height: 75vh;
+  background-color: var(--color-cloud-background);
+
+  border: 0.1 solid transparent;
+  border-radius: 1rem;
+}
